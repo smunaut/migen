@@ -276,12 +276,13 @@ class _MemoryLocation(_Value):
 
 
 class Memory(Special):
-    def __init__(self, width, depth, init=None, name=None):
+    def __init__(self, width, depth, init=None, name=None, style=None):
         Special.__init__(self)
         self.width = width
         self.depth = depth
         self.ports = []
         self.init = init
+        self.style = style
         self.name_override = get_obj_var_name(name, "mem")
 
     def __getitem__(self, index):
